@@ -40,10 +40,10 @@ const WINDOWS_INSTALLER_URL = resolveHttpUrl(
   `${SITE_URL}/downloads/${WINDOWS_INSTALLER_FILE}`,
 );
 
-/** SHA-256 of the v0.1.8 NSIS installer published as Chronocal-Windows-setup.exe. */
+/** SHA-256 of the v0.1.9 NSIS installer published as Chronocal-Windows-setup.exe. */
 const WINDOWS_INSTALLER_SHA256 =
   process.env.NEXT_PUBLIC_WINDOWS_INSTALLER_SHA256 ??
-  'A3352734937A21196F8F8077000E8628DCD44C279B0062F78765D28AB82CA759';
+  '1C80CBAF0C91FBABF1F3FA9AA94735391F4A7EF75B6CE958F27D49530EA5C296';
 
 export const downloadsManifest = {
   githubRepo: 'Triko-Dude/smart-calendar',

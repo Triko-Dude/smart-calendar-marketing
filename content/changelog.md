@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.5 — Current desktop build
+## 0.1.9 — Current desktop build
+
+- Google Desktop OAuth client is baked into the Windows installer
+- Installer and in-app update stop install-dir `node.exe` so upgrades no longer stall
+- Download: [chronocal.tech/download](https://chronocal.tech/download)
+
+## 0.1.5 — Desktop build
 
 - Windows installer matches the current Chronocal product (notes, calendar chrome, sync, and updater)
 - Download: [chronocal.tech/download](https://chronocal.tech/download)
