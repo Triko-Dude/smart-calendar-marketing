@@ -6,7 +6,7 @@ import {
   PRODUCT_NAME,
   PRODUCT_SUBTAGLINE,
   PRODUCT_TAGLINE,
-  SITE_URL_DEFAULT,
+  SITE_URL,
 } from '@/lib/brand';
 import './globals.css';
 
@@ -21,8 +21,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
 });
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL_DEFAULT;
 
 export const metadata: Metadata = {
   title: {

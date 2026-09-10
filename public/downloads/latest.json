@@ -5,7 +5,12 @@
   "platforms": {
     "windows-x86_64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSV0s3T0dkUytJU09aUEJMa0x1cW5xM1FNUERDSklYY0l5TDByTnhia3NqU0JoTVkrQ2pFWHh4a0tZT2ttbmc3aGI2UXdzSmMxUDZLdlBEOWNBMzNtNTV1QTY1NytCQ3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg5MDA0NjI3CWZpbGU6Q2hyb25vY2FsXzAuMS44X3g2NC1zZXR1cC5leGUKSDV5ejJmVnZ5cGFOSUtWeXdSclk2S3V3K0VOeTExL0liTGY0YnFNcEkyN1FKbm9oUEtTYTJCZXV3bGVxWTkxVlV5SHpxUy90TkNUS2tOMGY2bzFVQVE9PQo=",
-      "url": "https://chronocal.tech/downloads/Chronocal_0.1.8_x64-setup.exe",
+      "url": "https://github.com/Triko-Dude/smart-calendar-marketing/releases/download/v0.1.8/Chronocal_0.1.8_x64-setup.exe",
+      "digest": "ozUnNJN6IRlvj4B3AA6GKNzUTCebAGL3h2XSirgsp1k="
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSV0s3T0dkUytJU09aUEJMa0x1cW5xM1FNUERDSklYY0l5TDByTnhia3NqU0JoTVkrQ2pFWHh4a0tZT2ttbmc3aGI2UXdzSmMxUDZLdlBEOWNBMzNtNTV1QTY1NytCQ3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg5MDA0NjI3CWZpbGU6Q2hyb25vY2FsXzAuMS44X3g2NC1zZXR1cC5leGUKSDV5ejJmVnZ5cGFOSUtWeXdSclk2S3V3K0VOeTExL0liTGY0YnFNcEkyN1FKbm9oUEtTYTJCZXV3bGVxWTkxVlV5SHpxUy90TkNUS2tOMGY2bzFVQVE9PQo=",
+      "url": "https://github.com/Triko-Dude/smart-calendar-marketing/releases/download/v0.1.8/Chronocal_0.1.8_x64-setup.exe",
       "digest": "ozUnNJN6IRlvj4B3AA6GKNzUTCebAGL3h2XSirgsp1k="
     }
   }

@@ -4,6 +4,17 @@ const PUBLIC_INSTALLER_ORIGIN =
   "https://github.com/Triko-Dude/smart-calendar-marketing/releases/latest/download";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/downloads/latest.json",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

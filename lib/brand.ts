@@ -20,6 +20,25 @@ export const MAKER_NAME = 'Kowen Leskiw';
 export const SITE_URL_DEFAULT = 'https://chronocal.tech';
 
 /**
+ * Canonical marketing site URL for metadata / sitemap.
+ * Reject non-http(s) values so a bad Vercel env cannot crash the build.
+ */
+export function resolveSiteUrl(raw: string | undefined): string {
+  if (!raw) return SITE_URL_DEFAULT;
+  const trimmed = raw.trim().replace(/\/$/, "");
+  if (!trimmed) return SITE_URL_DEFAULT;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return SITE_URL_DEFAULT;
+    return trimmed;
+  } catch {
+    return SITE_URL_DEFAULT;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
+/**
  * Canonical branded planner host.
  * Requires DNS: CNAME `app` → the smart-calendar Vercel DNS target.
  */
@@ -27,7 +46,7 @@ export const APP_URL_DEFAULT = 'https://app.chronocal.tech';
 
 /**
  * Reachable Vercel production alias for the planner.
- * Used when `NEXT_PUBLIC_APP_URL` is missing/invalid, or until `app.chronocal.tech` DNS is live.
+ * Kept as a documented fallback if `app.chronocal.tech` DNS ever fails.
  */
 export const APP_URL_PRODUCTION_ALIAS =
   'https://smart-calendar-kowenleskiw-8498s-projects.vercel.app';
@@ -53,9 +72,21 @@ export function normalizePlannerAppUrl(raw: string | undefined): string | null {
 }
 
 /**
- * Prefer a valid `NEXT_PUBLIC_APP_URL`. If unset or pointing at the marketing
- * site (e.g. `/download`), use the reachable planner alias — not `chronocal.tech`.
- * Switch the env to {@link APP_URL_DEFAULT} once `app` DNS is live.
+ * Canonical planner URL for Sign in / Open web app.
+ * Prefer a valid `NEXT_PUBLIC_APP_URL`. Reject marketing-site hosts. If the
+ * env is unset, invalid, or still the old Vercel alias, use `app.chronocal.tech`.
  */
-export const APP_URL =
-  normalizePlannerAppUrl(process.env.NEXT_PUBLIC_APP_URL) ?? APP_URL_PRODUCTION_ALIAS;
+export function resolvePlannerAppUrl(raw: string | undefined): string {
+  const normalized = normalizePlannerAppUrl(raw);
+  if (!normalized) return APP_URL_DEFAULT;
+  try {
+    const host = new URL(normalized).hostname.toLowerCase();
+    const aliasHost = new URL(APP_URL_PRODUCTION_ALIAS).hostname.toLowerCase();
+    if (host === aliasHost) return APP_URL_DEFAULT;
+  } catch {
+    return APP_URL_DEFAULT;
+  }
+  return normalized;
+}
+
+export const APP_URL = resolvePlannerAppUrl(process.env.NEXT_PUBLIC_APP_URL);

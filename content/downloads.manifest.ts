@@ -1,4 +1,4 @@
-import { APP_URL, SITE_URL_DEFAULT } from '@/lib/brand';
+import { APP_URL, SITE_URL } from '@/lib/brand';
 
 export type PlatformStatus = 'available' | 'coming_soon';
 
@@ -15,18 +15,30 @@ export interface PlatformDownload {
   tagline?: string;
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL_DEFAULT;
-
 /** Stable public filename — Vercel redirects this to the latest marketing GitHub Release. */
 const WINDOWS_INSTALLER_FILE = 'Chronocal-Windows-setup.exe';
+
+function resolveHttpUrl(raw: string | undefined, fallback: string): string {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  if (!trimmed) return fallback;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return fallback;
+    return trimmed;
+  } catch {
+    return fallback;
+  }
+}
 
 /**
  * Pretty URL on Vercel. The `.exe` is not in git (see `.gitignore`); next.config
  * redirects `/downloads/*.exe` to the public smart-calendar-marketing GitHub Release.
  */
-const WINDOWS_INSTALLER_URL =
-  process.env.NEXT_PUBLIC_WINDOWS_INSTALLER_URL ??
-  `${SITE_URL}/downloads/${WINDOWS_INSTALLER_FILE}`;
+const WINDOWS_INSTALLER_URL = resolveHttpUrl(
+  process.env.NEXT_PUBLIC_WINDOWS_INSTALLER_URL,
+  `${SITE_URL}/downloads/${WINDOWS_INSTALLER_FILE}`,
+);
 
 /** SHA-256 of the v0.1.8 NSIS installer published as Chronocal-Windows-setup.exe. */
 const WINDOWS_INSTALLER_SHA256 =
